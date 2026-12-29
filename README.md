@@ -79,12 +79,28 @@ python -m pytest
 | GET | `/` | API information |
 | GET | `/health` | Health check |
 | GET | `/docs` | Swagger UI |
+| GET | `/users` | List users |
+| POST | `/users` | Create a user |
+| GET | `/users/{id}` | Get a user |
+| PUT | `/users/{id}` | Replace a user (all fields required) |
+| PATCH | `/users/{id}` | Update some fields of a user |
+| DELETE | `/users/{id}` | Delete a user |
+
+### Error codes
+
+| Code | Meaning |
+|------|---------|
+| 400 | Malformed JSON |
+| 404 | User not found |
+| 409 | Username or email already registered |
+| 422 | Invalid or missing data |
 
 ## Project structure
 
 ```
 manage.py        # Django command-line tool
 config/          # settings and main URLs
-core/            # root and health endpoints
+core/            # root and health endpoints, error handler
+users/           # user model, serializer, views and migrations
 tests/           # automated tests
 ```
