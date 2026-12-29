@@ -9,11 +9,13 @@ REST API to manage users and their favorite Twitch streamers and games, built wi
 - Python 3.14
 - Django 5.2 LTS and Django REST Framework
 - MySQL 8.0
+- drf-spectacular (Swagger UI)
+- pytest and pytest-django
 - Twitch API
 
 ## Getting started
 
-### Set up the environment
+### 1. Set up the environment
 
 ```powershell
 # Create and activate a virtual environment
@@ -22,4 +24,67 @@ py -3.14 -m venv .venv
 
 # Install dependencies
 python -m pip install -r requirements.txt
+```
+
+### 2. Create the database
+
+Run this in MySQL Workbench with an administrator user, replacing `your_user` with an existing MySQL user (using `root` for the API is not recommended):
+
+```sql
+CREATE DATABASE twitch_django CHARACTER SET utf8mb4;
+
+GRANT ALL PRIVILEGES ON twitch_django.* TO 'your_user'@'localhost';
+GRANT ALL PRIVILEGES ON test_twitch_django.* TO 'your_user'@'localhost';
+```
+
+`test_twitch_django` is the temporary database used by the automated tests.
+
+### 3. Configure the credentials
+
+Copy `.env.template` to `.env` and fill in your values. `.env` is ignored by Git.
+
+| Variable | Description |
+|----------|-------------|
+| `DJANGO_SECRET_KEY` | Django secret key, in single quotes |
+| `DB_HOST` | MySQL host (usually `localhost`) |
+| `DB_USER` | MySQL user |
+| `DB_PASSWORD` | Password of that user |
+| `DB_NAME` | Database name (`twitch_django`) |
+
+Generate a secret key with:
+
+```powershell
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+### 4. Create the tables and run the API
+
+```powershell
+python manage.py migrate
+python manage.py runserver
+```
+
+The API runs at `http://127.0.0.1:8000`. Interactive docs are at `/docs`.
+
+## Testing
+
+```powershell
+python -m pytest
+```
+
+## Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/` | API information |
+| GET | `/health` | Health check |
+| GET | `/docs` | Swagger UI |
+
+## Project structure
+
+```
+manage.py        # Django command-line tool
+config/          # settings and main URLs
+core/            # root and health endpoints
+tests/           # automated tests
 ```
