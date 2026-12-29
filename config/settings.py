@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'drf_spectacular',
     # Project apps
     'core',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -136,6 +137,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Django REST Framework
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema", # Generates the OpenAPI schema
+    "EXCEPTION_HANDLER": "core.exceptions.custom_exception_handler", # Returns 422 and 409 instead of 400
 }
 
 # Swagger information
