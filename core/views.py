@@ -10,7 +10,7 @@ class RootView(APIView):
     def get(self, request): # One method per HTTP verb
         return Response({
             "name": "Twitch Preferences API",  # API name
-            "version": "0.0.0",                # current version
+            "version": "1.0.0",                # current version
             "documentation": "/docs",          # link to Swagger UI documentation
         })
 

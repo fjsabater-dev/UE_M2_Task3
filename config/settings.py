@@ -145,6 +145,6 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "Twitch Preferences API",
     "DESCRIPTION": "REST API for managing Twitch user streamers and categories preferences.",
-    "VERSION": "0.0.0",
+    "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False, # Hide the schema endpoint from /docs
 }
