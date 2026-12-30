@@ -1,7 +1,5 @@
 # Twitch Preferences API
 
-> Work in progress: this README grows with every feature branch.
-
 REST API to manage users and their favorite Twitch streamers and games, built with Django REST Framework and MySQL.
 
 ## Tech stack
@@ -12,6 +10,7 @@ REST API to manage users and their favorite Twitch streamers and games, built wi
 - drf-spectacular (Swagger UI)
 - pytest and pytest-django
 - Twitch API
+- Bruno
 
 ## Getting started
 
@@ -70,9 +69,20 @@ The API runs at `http://127.0.0.1:8000`. Interactive docs are at `/docs`.
 
 ## Testing
 
+### Automated tests
+
 ```powershell
 python -m pytest
 ```
+
+### Manual tests with Bruno
+
+1. Start the API.
+2. Open the `bruno/TwitchAPI` folder as a collection in [Bruno](https://www.usebruno.com/) and select the `local` environment.
+3. Run `CreateUser` and `CreatePreference`, and copy the returned ids to the `userId` and `preferenceId` variables.
+4. Run the rest of the requests.
+
+The collection contains no credentials: Twitch keys stay in `.env`.
 
 ## Endpoints
 
@@ -115,4 +125,10 @@ core/            # root and health endpoints, error handler
 users/           # user and preference models, serializers, views and migrations
 twitch/          # Twitch API client (token + requests) and endpoints
 tests/           # automated tests
+bruno/           # Bruno collection with the API requests
+docs/img/        # screenshots used in the documentation
 ```
+
+## Documentation
+
+The project documentation is in [`TwitchDjangoAPI_Documentation.md`](TwitchDjangoAPI_Documentation.md) (written in Spanish). It explains the design decisions, the development of each branch, the tests, the conclusions and the use of AI.
