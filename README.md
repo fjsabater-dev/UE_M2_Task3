@@ -50,6 +50,8 @@ Copy `.env.template` to `.env` and fill in your values. `.env` is ignored by Git
 | `DB_USER` | MySQL user |
 | `DB_PASSWORD` | Password of that user |
 | `DB_NAME` | Database name (`twitch_django`) |
+| `TWITCH_CLIENT_ID` | Client ID of your Twitch app (dev.twitch.tv/console) |
+| `TWITCH_CLIENT_SECRET` | Client Secret of your Twitch app |
 
 Generate a secret key with:
 
@@ -86,17 +88,23 @@ python -m pytest
 | PATCH | `/users/{id}` | Update some fields of a user |
 | DELETE | `/users/{id}` | Delete a user and their preferences |
 | GET | `/users/{user_id}/preferences` | List a user's preferences |
-| POST | `/users/{user_id}/preferences` | Add a streamer or game preference |
+| POST | `/users/{user_id}/preferences` | Add a streamer or game that exists on Twitch |
 | DELETE | `/users/{user_id}/preferences/{preference_id}` | Delete a preference |
+| GET | `/users/{user_id}/streamers` | Live status of the user's favorite streamers |
+| GET | `/twitch/streamers/{login}` | Streamer info and current stream |
+| GET | `/twitch/games/{name}` | Game info |
 
 ### Error codes
 
 | Code | Meaning |
 |------|---------|
 | 400 | Malformed JSON |
-| 404 | User or preference not found |
+| 404 | User, preference, streamer or game not found |
 | 409 | Username, email or preference already registered |
 | 422 | Invalid or missing data |
+| 500 | Twitch credentials not configured |
+| 502 | Twitch failed or rejected our credentials |
+| 504 | Twitch did not answer in time |
 
 ## Project structure
 
@@ -105,5 +113,6 @@ manage.py        # Django command-line tool
 config/          # settings and main URLs
 core/            # root and health endpoints, error handler
 users/           # user and preference models, serializers, views and migrations
+twitch/          # Twitch API client (token + requests) and endpoints
 tests/           # automated tests
 ```
